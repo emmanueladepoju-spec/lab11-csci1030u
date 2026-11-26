@@ -1,9 +1,3 @@
-# Part 4 (STRETCH) - a TCP server that sends back the REVERSED message.
-#
-# There is no automated test for this - run it, then connect with the provided
-# client.py (in another terminal) to check it, and show it to your lab instructor.
-#
-# The socket setup is written for you; fill in the one TODO.
 
 import socket
 
@@ -23,10 +17,10 @@ def main():
             data = conn.recv(1024)
             if not data:
                 continue
-            # TODO: send the message back REVERSED. `data` is bytes, e.g. b"hello".
-            #   Turn it into text, reverse it, and send the reversed text back with
-            #   conn.sendall(...). Example: "hello" -> "olleh".
-            pass
+
+            message = data.decode()
+            reversed_message = message[::-1]
+            conn.sendall(reversed_message.encode())
 
 
 if __name__ == "__main__":
